@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pro-Gadget Auth</title>
+<style>
+    body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, black, #222);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.container {
+  width: 100%;
+  max-width: 400px;
+}
+
+.form-box {
+  background: #111;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+  text-align: center;
+}
+
+h2 {
+  color: #FFD700;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: none;
+  border-radius: 8px;
+  background: #222;
+  color: white;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  background: #FFD700;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+button:hover {
+  background: gold;
+}
+
+.toggle {
+  margin-top: 15px;
+  color: #ccc;
+}
+
+.toggle span a{
+  color: #FFD700;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+#message {
+  color: #FFD700;
+  font-size: 14px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="form-box">
+    
+    <h2 id="title">SignUp</h2>
+
+    <form id="form">
+        <input type="email" id="email" placeholder="enter email" required>  
+        <input type="text" id="username" placeholder=" Enter Username" required>
+        <input type="password" id="password" placeholder="Create Password" required>
+        <input type="password" id="cpassword" placeholder="Confirm Password" required>
+
+      <p id="message"></p>
+
+      <button type="submit">Submit</button>
+    </form>
+
+    <p class="toggle">
+      Already have an account? 
+     <span><a href="login.html">Login</a></span>
+    </p>
+
+  </div>
+</div>
+
+<script>
+    const form = document.getElementById("form");
+const message = document.getElementById("message");
+
+form.addEventListener("submit", function (e) {
+  e.preventDefault();
+
+  // Get values
+  const email = document.getElementById("email").value.trim();
+  const username = document.getElementById("username").value.trim();
+  const password = document.getElementById("password").value;
+  const cpassword = document.getElementById("cpassword").value;
+
+  // Validation
+  if (password !== cpassword) {
+    message.innerText = "Passwords do not match ❌";
+    return;
+  }
+
+  if (password.length < 6) {
+    message.innerText = "Password must be at least 6 characters ❌";
+    return;
+  }
+
+  // Save user (localStorage)
+  const userData = {
+    email: email,
+    username: username,
+    password: password
+  };
+
+  localStorage.setItem("user", JSON.stringify(userData));
+
+  // Success message
+  message.innerText = "Signup successful 🎉";
+
+  // Optional: redirect to login page after 2 seconds
+  setTimeout(() => {
+    window.location.href = "login.html";
+  }, 2000);
+});
+</script>
+</body>
+</html>

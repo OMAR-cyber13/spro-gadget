@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pro-Gadget Auth</title>
+<style>
+    body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, black, #222);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.container {
+  width: 100%;
+  max-width: 400px;
+}
+
+.form-box {
+  background: #111;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+  text-align: center;
+}
+
+h2 {
+  color: #FFD700;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: none;
+  border-radius: 8px;
+  background: #222;
+  color: white;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  background: #FFD700;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+button:hover {
+  background: gold;
+}
+
+.toggle {
+  margin-top: 15px;
+  color: #ccc;
+}
+
+.toggle span a{
+  color: #FFD700;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+#message {
+  color: #FFD700;
+  font-size: 14px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="form-box">
+    
+    <h2 id="title">Login</h2>
+
+    <form id="form">
+      <input type="text" id="username" placeholder="Username" required>
+      <input type="password" id="password" placeholder="Password" required>
+
+      <p id="message"></p>
+
+      <button type="submit">Submit</button>
+    </form>
+
+    <p class="toggle">
+      Don't have an account? 
+       <span><a href="signup.html">signup</a></span>
+    </p>
+
+  </div>
+</div>
+
+<script>
+    const form = document.getElementById("form");
+const message = document.getElementById("message");
+
+form.addEventListener("submit", function (e) {
+  e.preventDefault();
+
+  // Get input values
+  const username = document.getElementById("username").value.trim();
+  const password = document.getElementById("password").value;
+
+  // Get stored user
+  const storedUser = JSON.parse(localStorage.getItem("user"));
+
+  // Check if user exists
+  if (!storedUser) {
+    message.innerText = "No account found. Please signup ❌";
+    return;
+  }
+
+  // Validate login
+  if (
+    username === storedUser.username &&
+    password === storedUser.password
+  ) {
+    message.innerText = "Login successful ✅";
+
+    // Save login session
+    localStorage.setItem("isLoggedIn", "true");
+
+    // Redirect to homepage or shop
+    setTimeout(() => {
+      window.location.href = "index.html"; // change if your main page name is different
+    }, 1500);
+
+  } else {
+    message.innerText = "Invalid username or password ❌";
+  }
+});
+</script>
+</body>
+</html>
