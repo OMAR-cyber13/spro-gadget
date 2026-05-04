@@ -13,7 +13,7 @@
 </head>
 <body>
 
-<nav class="navbar">
+<!-- <nav class="navbar">
 <h1 class="logo">Pro-Gadget</h1>
 <ul>
 <li><a href="#">Home</a></li>
@@ -23,8 +23,26 @@
 <li><a href="#checkout">Checkout</a></li>
 <button onclick="logout()">Logout</button>
 </ul>
-<!-- <div class="cart">🛒 <span id="cart-count">0</span></div> -->
+ <div class="cart">🛒 <span id="cart-count">0</span></div> -->
+<!-- </nav>  -->
+
+<nav class="navbar">
+  <div class="logo">Pro-Gadget</div>
+
+  <div class="menu-toggle" id="menu-toggle">☰</div>
+
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#">Home</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="signup.html">Signup</a></li>
+    <button onclick="logout()">Logout</button>
+  </ul>
+
+  <!-- <div class="cart">🛒 <span id="cart-count">0</span></div> -->
 </nav>
+
 
 <section class="hero">
 <h2>Premium Gadget Store</h2>
@@ -116,6 +134,13 @@ function logout() {
   localStorage.removeItem("isLoggedIn");
   window.location.href = "login.html";
 }
+
+const toggle = document.getElementById("menu-toggle");
+const navLinks = document.getElementById("nav-links");
+
+toggle.addEventListener("click", () => {
+  navLinks.classList.toggle("active");
+});
 </script>
 </body>
 </html>
